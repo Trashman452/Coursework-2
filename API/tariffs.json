@@ -1,0 +1,784 @@
+{
+  "osago": {
+    "title": "ОСАГО",
+    "formula": "multiplicative",
+    "baseRate": {
+      "min": 1646,
+      "max": 7535,
+      "default": 4200
+    },
+    "coefficients": {
+      "KT": {
+        "description": "Территориальный коэффициент (Указание ЦБ РФ 7204-У)",
+        "values": [
+          {
+            "value": "msk",
+            "label": "Москва",
+            "coef": 1.8
+          },
+          {
+            "value": "spb",
+            "label": "Санкт-Петербург",
+            "coef": 1.64
+          },
+          {
+            "value": "ekb",
+            "label": "Екатеринбург",
+            "coef": 1.64
+          },
+          {
+            "value": "kzn",
+            "label": "Казань",
+            "coef": 1.7
+          },
+          {
+            "value": "nsk",
+            "label": "Новосибирск",
+            "coef": 1.56
+          },
+          {
+            "value": "other",
+            "label": "Прочие города",
+            "coef": 1.0
+          }
+        ]
+      },
+      "KVS": {
+        "description": "Коэффициент возраста и стажа водителя",
+        "ages": [
+          [
+            18,
+            21
+          ],
+          [
+            22,
+            24
+          ],
+          [
+            25,
+            29
+          ],
+          [
+            30,
+            34
+          ],
+          [
+            35,
+            39
+          ],
+          [
+            40,
+            49
+          ],
+          [
+            50,
+            59
+          ],
+          [
+            60,
+            120
+          ]
+        ],
+        "experience": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          7,
+          10,
+          15
+        ],
+        "matrix": [
+          [
+            2.27,
+            1.92,
+            1.84,
+            1.65,
+            1.62,
+            null,
+            null,
+            null
+          ],
+          [
+            1.88,
+            1.72,
+            1.71,
+            1.13,
+            1.1,
+            1.09,
+            null,
+            null
+          ],
+          [
+            1.72,
+            1.6,
+            1.54,
+            1.09,
+            1.08,
+            1.07,
+            1.02,
+            null
+          ],
+          [
+            1.56,
+            1.5,
+            1.48,
+            1.05,
+            1.04,
+            1.01,
+            0.97,
+            0.95
+          ],
+          [
+            1.54,
+            1.47,
+            1.46,
+            1.0,
+            0.97,
+            0.95,
+            0.94,
+            0.93
+          ],
+          [
+            1.5,
+            1.44,
+            1.43,
+            0.96,
+            0.95,
+            0.94,
+            0.93,
+            0.91
+          ],
+          [
+            1.46,
+            1.4,
+            1.39,
+            0.93,
+            0.92,
+            0.91,
+            0.9,
+            0.86
+          ],
+          [
+            1.43,
+            1.36,
+            1.35,
+            0.91,
+            0.9,
+            0.89,
+            0.88,
+            0.83
+          ]
+        ]
+      },
+      "KM": {
+        "description": "Коэффициент мощности двигателя",
+        "values": [
+          {
+            "max": 50,
+            "coef": 0.6
+          },
+          {
+            "min": 50,
+            "max": 70,
+            "coef": 1.0
+          },
+          {
+            "min": 70,
+            "max": 100,
+            "coef": 1.1
+          },
+          {
+            "min": 100,
+            "max": 120,
+            "coef": 1.2
+          },
+          {
+            "min": 120,
+            "max": 150,
+            "coef": 1.4
+          },
+          {
+            "min": 150,
+            "coef": 1.6
+          }
+        ]
+      },
+      "KO": {
+        "description": "Количество водителей в полисе",
+        "values": [
+          {
+            "value": "limited",
+            "label": "До 5 водителей",
+            "coef": 1.0
+          },
+          {
+            "value": "unlimited",
+            "label": "Неограниченно",
+            "coef": 3.16
+          }
+        ]
+      },
+      "KBM": {
+        "description": "Коэффициент бонус-малус",
+        "values": [
+          {
+            "class": "M",
+            "label": "2+ ДТП за год",
+            "coef": 3.92
+          },
+          {
+            "class": 0,
+            "label": "1 ДТП за год",
+            "coef": 2.94
+          },
+          {
+            "class": 1,
+            "label": "1–2 аварии",
+            "coef": 2.25
+          },
+          {
+            "class": 2,
+            "label": "Авария более года назад",
+            "coef": 1.76
+          },
+          {
+            "class": 3,
+            "label": "Водитель без истории",
+            "coef": 1.17
+          },
+          {
+            "class": 4,
+            "label": "1 год без ДТП",
+            "coef": 1.0
+          },
+          {
+            "class": 5,
+            "label": "2 года без ДТП",
+            "coef": 0.95
+          },
+          {
+            "class": 6,
+            "label": "3 года без ДТП",
+            "coef": 0.9
+          },
+          {
+            "class": 7,
+            "label": "4 года без ДТП",
+            "coef": 0.85
+          },
+          {
+            "class": 8,
+            "label": "5 лет без ДТП",
+            "coef": 0.8
+          },
+          {
+            "class": 9,
+            "label": "6 лет без ДТП",
+            "coef": 0.75
+          },
+          {
+            "class": 10,
+            "label": "7 лет без ДТП",
+            "coef": 0.7
+          },
+          {
+            "class": 11,
+            "label": "8 лет без ДТП",
+            "coef": 0.65
+          },
+          {
+            "class": 12,
+            "label": "9 лет без ДТП",
+            "coef": 0.6
+          },
+          {
+            "class": 13,
+            "label": "10+ лет без ДТП",
+            "coef": 0.46
+          }
+        ]
+      },
+      "KP": {
+        "description": "Срок страхования (коэффициент периода)",
+        "values": [
+          {
+            "min": 300,
+            "max": 365,
+            "coef": 1.0,
+            "label": "Год"
+          },
+          {
+            "min": 240,
+            "max": 299,
+            "coef": 0.9,
+            "label": "9 месяцев"
+          },
+          {
+            "min": 150,
+            "max": 239,
+            "coef": 0.7,
+            "label": "6 месяцев"
+          },
+          {
+            "min": 70,
+            "max": 149,
+            "coef": 0.5,
+            "label": "3 месяца"
+          },
+          {
+            "min": 5,
+            "max": 69,
+            "coef": 0.2,
+            "label": "До 2 месяцев"
+          }
+        ]
+      }
+    }
+  },
+  "kasko": {
+    "title": "КАСКО",
+    "formula": "multiplicative_rate",
+    "baseRatePercent": 3.5,
+    "coefficients": {
+      "carAge": [
+        {
+          "max": 1,
+          "coef": 1.2,
+          "label": "До 1 года"
+        },
+        {
+          "min": 1,
+          "max": 5,
+          "coef": 1.0,
+          "label": "1–5 лет"
+        },
+        {
+          "min": 5,
+          "max": 10,
+          "coef": 1.3,
+          "label": "5–10 лет"
+        },
+        {
+          "min": 10,
+          "coef": 1.6,
+          "label": "Старше 10 лет"
+        }
+      ],
+      "driverAge": [
+        {
+          "max": 22,
+          "coef": 1.3,
+          "label": "Моложе 22"
+        },
+        {
+          "min": 22,
+          "max": 65,
+          "coef": 1.0,
+          "label": "22–65"
+        },
+        {
+          "min": 65,
+          "coef": 1.2,
+          "label": "Старше 65"
+        }
+      ],
+      "franchise": [
+        {
+          "value": "none",
+          "coef": 1.0,
+          "label": "Без франшизы"
+        },
+        {
+          "value": "small",
+          "coef": 0.85,
+          "label": "15 000 ₽"
+        },
+        {
+          "value": "medium",
+          "coef": 0.75,
+          "label": "50 000 ₽"
+        },
+        {
+          "value": "large",
+          "coef": 0.6,
+          "label": "100 000 ₽"
+        }
+      ],
+      "antitheft": [
+        {
+          "value": "none",
+          "coef": 1.1,
+          "label": "Нет"
+        },
+        {
+          "value": "alarm",
+          "coef": 1.0,
+          "label": "Сигнализация"
+        },
+        {
+          "value": "tracker",
+          "coef": 0.9,
+          "label": "Спутниковый трекер"
+        }
+      ]
+    }
+  },
+  "travel": {
+    "title": "Страхование путешественников",
+    "formula": "perDay",
+    "baseRatePerDay": 70,
+    "coefficients": {
+      "country": [
+        {
+          "value": "schengen",
+          "coef": 1.0,
+          "label": "Шенген"
+        },
+        {
+          "value": "asia",
+          "coef": 0.8,
+          "label": "Азия"
+        },
+        {
+          "value": "usa",
+          "coef": 1.8,
+          "label": "США и Канада"
+        },
+        {
+          "value": "world",
+          "coef": 1.4,
+          "label": "Весь мир"
+        }
+      ],
+      "age": [
+        {
+          "max": 17,
+          "coef": 1.0,
+          "label": "0–17"
+        },
+        {
+          "min": 18,
+          "max": 64,
+          "coef": 1.0,
+          "label": "18–64"
+        },
+        {
+          "min": 65,
+          "coef": 1.7,
+          "label": "65+"
+        }
+      ],
+      "coverage": [
+        {
+          "value": 50000,
+          "coef": 1.0,
+          "label": "50 000 €"
+        },
+        {
+          "value": 100000,
+          "coef": 1.15,
+          "label": "100 000 €"
+        },
+        {
+          "value": 200000,
+          "coef": 1.3,
+          "label": "200 000 €"
+        }
+      ]
+    },
+    "options": [
+      {
+        "value": "baggage",
+        "label": "Страхование багажа",
+        "price": 450
+      },
+      {
+        "value": "flightDelay",
+        "label": "Отмена/задержка рейса",
+        "price": 600
+      },
+      {
+        "value": "sport",
+        "label": "Активный отдых и спорт",
+        "price": 900
+      }
+    ]
+  },
+  "property": {
+    "title": "Страхование квартиры",
+    "formula": "percent_of_sum",
+    "baseRatePercent": 0.35,
+    "coefficients": {
+      "objectType": [
+        {
+          "value": "apartment",
+          "coef": 1.0,
+          "label": "Квартира"
+        },
+        {
+          "value": "house",
+          "coef": 1.4,
+          "label": "Частный дом"
+        },
+        {
+          "value": "townhouse",
+          "coef": 1.2,
+          "label": "Таунхаус"
+        }
+      ],
+      "buildingYear": [
+        {
+          "min": 2010,
+          "coef": 0.9,
+          "label": "Новостройка"
+        },
+        {
+          "min": 1990,
+          "max": 2009,
+          "coef": 1.0,
+          "label": "1990–2009"
+        },
+        {
+          "min": 1970,
+          "max": 1989,
+          "coef": 1.2,
+          "label": "1970–1989"
+        },
+        {
+          "max": 1969,
+          "coef": 1.5,
+          "label": "Ранее 1970"
+        }
+      ],
+      "risks": [
+        {
+          "value": "fire",
+          "label": "Пожар",
+          "priceShare": 0.25
+        },
+        {
+          "value": "flood",
+          "label": "Залив",
+          "priceShare": 0.25
+        },
+        {
+          "value": "theft",
+          "label": "Кража со взломом",
+          "priceShare": 0.3
+        },
+        {
+          "value": "gas",
+          "label": "Взрыв газа",
+          "priceShare": 0.2
+        }
+      ]
+    }
+  },
+  "accident": {
+    "title": "Страхование от несчастных случаев",
+    "formula": "riskBased",
+    "baseRatePercent": 0.8,
+    "coefficients": {
+      "age": [
+        {
+          "max": 30,
+          "coef": 1.0,
+          "label": "18–30"
+        },
+        {
+          "min": 31,
+          "max": 50,
+          "coef": 1.2,
+          "label": "31–50"
+        },
+        {
+          "min": 51,
+          "coef": 1.5,
+          "label": "51–65"
+        }
+      ],
+      "profession": [
+        {
+          "value": "office",
+          "coef": 1.0,
+          "label": "Офисная работа"
+        },
+        {
+          "value": "driver",
+          "coef": 1.3,
+          "label": "Водитель"
+        },
+        {
+          "value": "physical",
+          "coef": 1.5,
+          "label": "Физический труд"
+        },
+        {
+          "value": "dangerous",
+          "coef": 1.8,
+          "label": "Опасное производство"
+        }
+      ]
+    },
+    "risks": [
+      {
+        "value": "trauma",
+        "label": "Травма",
+        "share": 0.4
+      },
+      {
+        "value": "disability",
+        "label": "Инвалидность",
+        "share": 0.35
+      },
+      {
+        "value": "death",
+        "label": "Смерть в результате НС",
+        "share": 0.25
+      }
+    ]
+  },
+  "dms": {
+    "title": "ДМС (добровольное медицинское страхование)",
+    "formula": "perYearPerPerson",
+    "baseRatePerYear": 24000,
+    "coefficients": {
+      "age": [
+        {
+          "max": 30,
+          "coef": 1.0,
+          "label": "До 30"
+        },
+        {
+          "min": 31,
+          "max": 45,
+          "coef": 1.3,
+          "label": "31–45"
+        },
+        {
+          "min": 46,
+          "max": 60,
+          "coef": 1.7,
+          "label": "46–60"
+        },
+        {
+          "min": 61,
+          "coef": 2.3,
+          "label": "60+"
+        }
+      ],
+      "programs": [
+        {
+          "value": "outpatient",
+          "label": "Амбулаторное лечение",
+          "share": 0.35
+        },
+        {
+          "value": "inpatient",
+          "label": "Госпитализация",
+          "share": 0.4
+        },
+        {
+          "value": "dental",
+          "label": "Стоматология",
+          "share": 0.25
+        }
+      ]
+    },
+    "options": [
+      {
+        "value": "telemedicine",
+        "label": "Телемедицина",
+        "price": 2000
+      },
+      {
+        "value": "checkup",
+        "label": "Ежегодный чекап",
+        "price": 3500
+      }
+    ]
+  },
+  "mortgage": {
+    "title": "Страхование жизни заёмщика (ипотека)",
+    "formula": "annual_percent_of_sum",
+    "baseRatePercent": 0.4,
+    "coefficients": {
+      "age": [
+        {
+          "max": 30,
+          "coef": 1.0,
+          "label": "18–30"
+        },
+        {
+          "min": 31,
+          "max": 40,
+          "coef": 1.2,
+          "label": "31–40"
+        },
+        {
+          "min": 41,
+          "max": 50,
+          "coef": 1.6,
+          "label": "41–50"
+        },
+        {
+          "min": 51,
+          "coef": 2.2,
+          "label": "51+"
+        }
+      ],
+      "gender": [
+        {
+          "value": "male",
+          "coef": 1.0,
+          "label": "Мужчина"
+        },
+        {
+          "value": "female",
+          "coef": 0.85,
+          "label": "Женщина"
+        }
+      ],
+      "health": [
+        {
+          "value": "good",
+          "coef": 1.0,
+          "label": "Без хронических заболеваний"
+        },
+        {
+          "value": "chronic",
+          "coef": 1.4,
+          "label": "Есть хронические заболевания"
+        }
+      ]
+    }
+  },
+  "life": {
+    "title": "Накопительное страхование жизни",
+    "formula": "savings",
+    "coefficients": {
+      "age": [
+        {
+          "max": 30,
+          "coef": 0.9,
+          "label": "18–30"
+        },
+        {
+          "min": 31,
+          "max": 45,
+          "coef": 1.0,
+          "label": "31–45"
+        },
+        {
+          "min": 46,
+          "coef": 1.3,
+          "label": "46+"
+        }
+      ]
+    },
+    "investmentRate": 0.08,
+    "formula_note": "Взнос = Сумма * (ВозрастКоэф) * Аннуитетный фактор: Annual = Sum * r / ((1+r)^years - 1)"
+  }
+}
