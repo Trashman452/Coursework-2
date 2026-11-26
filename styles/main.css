@@ -1,3 +1,8 @@
+@font-face {
+    font-family: "Chiron-GoRound";
+    src: url(../fonts/Chiron_GoRound_TC/ChironGoRoundTC-VariableFont_wght.ttf) format("truetype");
+}
+
 * {
     padding: 0;
     margin: 0;
@@ -19,4 +24,15 @@ body {
 
 .fullscreen-modal {
     position: absolute;
+}
+
+.window-title {
+    display: flex;
+    grid-row: 1 / 1;
+    grid-column: 1 / 9;
+    margin-left: 25px;
+    font-family: "Chiron-GoRound";
+    font-size: 24px;
+    align-items: center;
+    color: #6c6960;
 }
