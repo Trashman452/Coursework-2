@@ -1,6 +1,7 @@
 {
   "osago": {
     "title": "ОСАГО",
+    "description": "Обязательный полис для водителей. Возмещает ущерб пострадавшим в ДТП по вашей вине.",
     "formula": "multiplicative",
     "baseRate": {
       "min": 1646,
@@ -339,6 +340,7 @@
   },
   "kasko": {
     "title": "КАСКО",
+    "description": "Добровольная защита автомобиля: ремонт при ДТП, угоне и стихийных бедствиях.",
     "formula": "multiplicative_rate",
     "baseRatePercent": 3.5,
     "coefficients": {
@@ -427,6 +429,7 @@
   },
   "travel": {
     "title": "Страхование путешественников",
+    "description": "Медицинская помощь и защита расходов в поездках по России и за рубеж.",
     "formula": "perDay",
     "baseRatePerDay": 70,
     "coefficients": {
@@ -508,6 +511,7 @@
   },
   "property": {
     "title": "Страхование квартиры",
+    "description": "Защита квартиры или дома от пожара, залива и кражи.",
     "formula": "percent_of_sum",
     "baseRatePercent": 0.35,
     "coefficients": {
@@ -578,6 +582,7 @@
   },
   "accident": {
     "title": "Страхование от несчастных случаев",
+    "description": "Выплата при травме, инвалидности или несчастном случае.",
     "formula": "riskBased",
     "baseRatePercent": 0.8,
     "coefficients": {
@@ -642,6 +647,7 @@
   },
   "dms": {
     "title": "ДМС (добровольное медицинское страхование)",
+    "description": "Лечение в частных клиниках: приём врачей, госпитализация, стоматология.",
     "formula": "perYearPerPerson",
     "baseRatePerYear": 24000,
     "coefficients": {
@@ -702,6 +708,7 @@
   },
   "mortgage": {
     "title": "Страхование жизни заёмщика (ипотека)",
+    "description": "Гарантия, что кредит закроет страховка, если с заёмщиком что-то случится.",
     "formula": "annual_percent_of_sum",
     "baseRatePercent": 0.4,
     "coefficients": {
@@ -757,6 +764,7 @@
   },
   "life": {
     "title": "Накопительное страхование жизни",
+    "description": "Накопления к сроку цели: взносы растут вместе с инвестиционным доходом.",
     "formula": "savings",
     "coefficients": {
       "age": [

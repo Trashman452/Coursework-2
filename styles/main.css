@@ -20,10 +20,7 @@ body {
     border: 1px solid #bbb;
     border-radius: 20px;
     box-shadow: 0 0 35px #cccccc;
-}
-
-.fullscreen-modal {
-    position: absolute;
+    perspective: 2000px;
 }
 
 .window-title {
@@ -37,15 +34,214 @@ body {
     color: #6c6960;
 }
 
-.insurance-card {
-    border: 1px solid #bbb;
-    border-radius: 15px;
+.fullscreen-modal {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    background: #00000066;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s;
+    border-radius: 20px;
+    overflow: hidden;
 }
 
-.insurance-card:nth-of-type(4n + 1) { grid-column: 2 / span 9; }
-.insurance-card:nth-of-type(4n + 2) { grid-column: 12 / span 9; }
-.insurance-card:nth-of-type(4n + 3) { grid-column: 22 / span 9; }
-.insurance-card:nth-of-type(4n + 4) { grid-column: 32 / span 9; }
+.fullscreen-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+}
 
-.insurance-card:nth-of-type(-n + 4) { grid-row: 3 / span 6; }
-.insurance-card:nth-of-type(n + 5)  { grid-row: 10 / span 6; }
+.modal-content {
+    position: absolute;
+    width: calc(41 * 36px - 80px);
+    height: calc(17 * 36px - 80px);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+    padding: 40px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 0 35px #cccccc;
+    transition: top 0.4s ease, left 0.4s ease,
+        width 0.4s ease, height 0.4s ease,
+        border-radius 0.4s ease;
+}
+
+.modal-close-button {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 5px;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.modal-close-image {
+    display: block;
+    width: 24px;
+    height: 24px;
+}
+
+.modal-title {
+    font-family: "Chiron-GoRound";
+    font-size: 24px;
+    color: #6c6960;
+}
+
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.modal-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 16px;
+    color: #6c6960;
+}
+
+.modal-form select {
+    padding: 8px 10px;
+    border: 1px solid #bbb;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.modal-form button {
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #6c6960;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.modal-form button:hover {
+    background: #55524a;
+}
+
+.modal-result {
+    font-size: 18px;
+    font-weight: bold;
+    color: #6c6960;
+}
+
+.insurance-card {
+    display: flex;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.2s ease-out;
+    will-change: transform;
+    background: #fffafaee;
+    border: 1px solid #bbb;
+    border-radius: 15px;
+    padding: 25px 15px;
+    cursor: pointer;
+    outline: none;
+    z-index: 2;
+}
+
+.insurance-card-title {
+    font-family: "Chiron-GoRound";
+    text-align: left;
+    color: #7c7575;
+}
+
+.card-shadow {
+    border-radius: 15px;
+    background: #ccc;
+    filter: blur(var(--sb, 7px));
+    transform: translate(var(--sx, 0px), var(--sy, 0px)) scale(var(--ss, 1));
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+    will-change: transform;
+    z-index: 1;
+}
+
+.insurance-card:hover+.card-shadow {
+    opacity: 0.75;
+}
+
+.insurance-card:not(:hover) {
+    transition: transform 0.4s ease;
+}
+
+.insurance-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(circle at var(--x, 50%) var(--y, 50%),
+            rgba(255, 255, 255, 0.35),
+            rgba(255, 255, 255, 0) 45%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.insurance-card:hover::before {
+    opacity: 1;
+}
+
+.insurance-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(115deg,
+            transparent 25%,
+            #3b008899 35%,
+            #93007799 45%,
+            #e61c5d99 55%,
+            #ffbd3999 65%,
+            transparent 75%);
+    background-size: 200% 200%;
+    background-position: var(--x, 50%) var(--y, 50%);
+    mix-blend-mode: overlay;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.insurance-card:hover::after {
+    opacity: 1;
+}
+
+.insurance-card:hover {
+    box-shadow: none;
+}
+
+.card-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.decor-line {
+    width: 60%;
+    height: 2px;
+    border-radius: 1px;
+    background: #b8b0b0;
+    margin-left: 2px;
+}
+
+.card-description {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    font-family: "Chiron-GoRound";
+    text-align: left;
+    color: #7c7575;
+}
