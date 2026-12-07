@@ -1,5 +1,3 @@
-const section = document.querySelector('.insurance-type-window')
-
 export default class Initialisation {
     constructor(modal) {
         this.modal = modal
@@ -55,6 +53,7 @@ export default class Initialisation {
     }
 
     renderCards() {
+        const section = document.querySelector('.insurance-type-window')
         if (!section) return
 
         section.querySelectorAll('.insurance-card, .card-shadow')
@@ -71,22 +70,21 @@ export default class Initialisation {
             card.type = 'button'
             card.dataset.type = name
             card.style.gridArea = placement
-            card.style.zIndex = '2'
 
             const inner = document.createElement('div')
-            inner.className = 'card-inner'
+            inner.className = 'insurance-card-inner'
 
-            const cardTitle = document.createElement('h2')
+            const cardTitle = document.createElement('span')
             cardTitle.className = 'insurance-card-title'
             cardTitle.textContent = tariff.title
             inner.appendChild(cardTitle)
 
             const divider = document.createElement('div')
-            divider.className = 'decor-line'
+            divider.className = 'insurance-card-decor-line'
             inner.appendChild(divider)
 
-            const description = document.createElement('p')
-            description.className = 'card-description'
+            const description = document.createElement('span')
+            description.className = 'insurance-card-description'
             description.textContent = tariff.description ?? 'Полис оформляется онлайн за 5 минут'
             inner.appendChild(description)
 
@@ -97,7 +95,6 @@ export default class Initialisation {
             const shadow = document.createElement('span')
             shadow.className = 'card-shadow'
             shadow.style.gridArea = placement
-            shadow.style.zIndex = '1'
 
             section.appendChild(card)
             section.appendChild(shadow)
