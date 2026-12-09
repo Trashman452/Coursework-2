@@ -33,7 +33,7 @@ export default class Calculate {
     }
 
     static applyCoefficients(premium, tariff, formData) {
-        for (const coefficient of Object.values(tariff.coefficients ?? {})) {
+        for (const [key, coefficient] of Object.entries(tariff.coefficients ?? {})) {
             if (coefficient?.matrix) {
                 const ageIdx = Number(formData.get('driverAge'))
                 const expIdx = Number(formData.get('experience'))
@@ -50,7 +50,7 @@ export default class Calculate {
 
             if (options[0]?.share != null) continue
 
-            const selectedIndex = Number(formData.get(options.key ?? ''))
+            const selectedIndex = Number(formData.get(key))
             if (!Number.isFinite(selectedIndex)) continue
 
             const option = options[selectedIndex]
